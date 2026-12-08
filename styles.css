@@ -871,3 +871,16 @@ body.archive-page::before{
   .archive-page .archive-year{padding:19px 16px 10px;margin-bottom:18px}
   .archive-page .archive-episode summary{padding:15px 3px}
 }
+
+/* THE ARCHIVE — episode 96 tracklist hierarchy and collectible plaque download */
+.archive-page .archive-tracklist .collection-group-label{color:#d5a5ef;font:700 13px "Space Grotesk",sans-serif;letter-spacing:.24em;padding:0 0 13px;margin:12px 0 4px;border-bottom:1px solid rgba(174,196,225,.2)}
+.archive-page .archive-tracklist .collection-track{grid-template-columns:42px minmax(0,1fr);gap:14px;padding:12px 0}
+.archive-page .archive-tracklist .collection-track h4{font:400 15px Manrope,sans-serif;line-height:1.45;margin:0}
+.archive-page .archive-tracklist .track-index{color:#a9cfff;font-size:11px}
+.archive-download-row{display:flex;align-items:center;flex-wrap:wrap;gap:15px;padding:24px 0 5px;margin-top:12px;border-top:1px solid rgba(174,196,225,.13)}
+.archive-download-button{display:inline-flex;align-items:center;gap:12px;padding:13px 17px;border:1px solid rgba(213,165,239,.58);background:linear-gradient(110deg,rgba(213,165,239,.13),rgba(22,119,255,.08));color:#f2ebdd;font:700 9px "Space Grotesk",sans-serif;letter-spacing:.16em;cursor:pointer;transition:background .2s ease,border-color .2s ease,transform .2s ease}
+.archive-download-button span{color:#e34bd4;font-size:16px;line-height:1}
+.archive-download-button:hover{background:rgba(213,165,239,.2);border-color:#d5a5ef;transform:translateY(-1px)}
+.archive-download-button:disabled{opacity:.65;cursor:wait;transform:none}
+.archive-download-note{color:#8795a9;font:500 8px "Space Grotesk",sans-serif;letter-spacing:.13em}
+@media(max-width:760px){.archive-page .archive-tracklist .collection-track{padding:11px 0;gap:10px}.archive-page .archive-tracklist .collection-track h4{font-size:14px}.archive-download-row{align-items:flex-start;flex-direction:column;gap:10px}}
