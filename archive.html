@@ -36,7 +36,7 @@
               <source src="https://pub-616504d46be64abcbc554348d4d78fc3.r2.dev/RADIOMIX2026/radiomix96-128.mp3" type="audio/mpeg">
               Your browser does not support audio playback.
             </audio>
-            <div class="collection-track-group" aria-label="Episode 96 tracklist">
+            <div class="collection-track-group archive-tracklist" aria-label="Episode 96 tracklist">
               <p class="collection-group-label">TRACKLIST</p>
               <div class="collection-track">
                 <span class="track-index">01</span>
@@ -98,6 +98,10 @@
                 <span class="track-index">15</span>
                 <h4>Mark Sherry, sarah Howell - heroes (Craig Connelly mix)</h4>
               </div>
+            </div>
+            <div class="archive-download-row">
+              <button class="archive-download-button" type="button" data-download-plaque><span>↓</span> DOWNLOAD EPISODE PLAQUE</button>
+              <span class="archive-download-note">HIGH-RESOLUTION PNG · ALL TRACKS</span>
             </div>
           </div>
         </details>
@@ -319,5 +323,60 @@
     <p>SELECTED WITH FEELING. PLAYED WITH PURPOSE.</p>
     <span>© 2026 THEFINAL RADIOMIX</span>
   </footer>
+<script>
+(() => {
+  const button = document.querySelector('[data-download-plaque]');
+  if (!button) return;
+  const slug = value => value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r);}
+  function wrap(ctx,text,max){const out=[];let line='';for(const word of text.split(/\s+/)){const test=line?line+' '+word:word;if(ctx.measureText(test).width>max&&line){out.push(line);line=word;}else line=test;}if(line)out.push(line);return out;}
+  function marble(ctx,x,y,w,h){
+    const g=ctx.createLinearGradient(x,y,x+w,y+h);g.addColorStop(0,'#45484d');g.addColorStop(.45,'#292d32');g.addColorStop(1,'#3c4045');ctx.fillStyle=g;rr(ctx,x,y,w,h,42);ctx.fill();
+    let seed=96026;const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
+    ctx.save();rr(ctx,x,y,w,h,42);ctx.clip();
+    for(let i=0;i<95;i++){const sx=x-80+rand()*(w+160),sy=y-80+rand()*(h+160),drift=(rand()-.5)*250,ex=sx+(rand()-.5)*500,ey=sy+260+rand()*520;ctx.beginPath();ctx.moveTo(sx,sy);ctx.bezierCurveTo(sx+drift,sy+120,ex-drift,ey-100,ex,ey);ctx.strokeStyle=rand()>.52?'rgba(230,235,240,.075)':'rgba(5,8,12,.17)';ctx.lineWidth=1+rand()*2.2;ctx.stroke();}
+    const shade=ctx.createLinearGradient(x,y,x,y+h);shade.addColorStop(0,'rgba(0,0,0,.03)');shade.addColorStop(.5,'rgba(0,0,0,.16)');shade.addColorStop(1,'rgba(0,0,0,.25)');ctx.fillStyle=shade;ctx.fillRect(x,y,w,h);ctx.restore();
+    ctx.strokeStyle='rgba(224,229,235,.78)';ctx.lineWidth=2;rr(ctx,x+2,y+2,w-4,h-4,40);ctx.stroke();ctx.strokeStyle='rgba(255,255,255,.1)';ctx.lineWidth=1;rr(ctx,x+13,y+13,w-26,h-26,32);ctx.stroke();
+  }
+  button.addEventListener('click',async()=>{
+    const episode=button.closest('.archive-episode');
+    const number=episode.querySelector('.archive-episode-number').textContent.trim().replace(/^EPISODE\s+/i,'');
+    const year=episode.querySelector('.archive-episode-year').textContent.trim();
+    const tracks=[...episode.querySelectorAll('.archive-tracklist .collection-track h4')].map(n=>n.textContent.trim());
+    if(!tracks.length)return;
+    const original=button.innerHTML;button.disabled=true;button.textContent='PREPARING PLAQUE…';
+    try{
+      if(document.fonts?.ready)await document.fonts.ready;
+      const W=1400,cardX=46,cardY=38,cardW=W-92,innerX=cardX+100,innerW=cardW-200,fontSize=25,lineH=34;
+      const probe=document.createElement('canvas').getContext('2d');probe.font='500 '+fontSize+'px "Manrope", sans-serif';
+      const rows=tracks.map((title,i)=>({i,lines:wrap(probe,title,innerW-145)}));
+      const heights=rows.map(r=>Math.max(68,r.lines.length*lineH+28));
+      const H=650+heights.reduce((a,b)=>a+b,0)+120;
+      const canvas=document.createElement('canvas');canvas.width=W*2;canvas.height=H*2;
+      const c=canvas.getContext('2d');c.scale(2,2);
+      const bg=c.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#080b12');bg.addColorStop(1,'#111722');c.fillStyle=bg;c.fillRect(0,0,W,H);
+      const halo=c.createRadialGradient(W/2,H*.28,40,W/2,H*.28,W*.7);halo.addColorStop(0,'rgba(72,88,108,.24)');halo.addColorStop(1,'rgba(5,8,14,0)');c.fillStyle=halo;c.fillRect(0,0,W,H);
+      c.save();c.shadowColor='rgba(0,0,0,.58)';c.shadowBlur=34;c.shadowOffsetY=18;marble(c,cardX,cardY,cardW,H-76);c.restore();
+      const mid=W/2;c.textAlign='center';c.fillStyle='#f4f2ee';c.font='400 38px "Manrope",sans-serif';c.fillText('Thefinal',mid-70,125);c.font='700 38px "Manrope",sans-serif';c.fillText('Radiomix',mid+88,125);
+      c.strokeStyle='#ed35d4';c.lineWidth=4;c.beginPath();c.moveTo(cardX+110,165);c.lineTo(420,165);c.moveTo(980,165);c.lineTo(cardX+cardW-110,165);c.stroke();
+      c.fillStyle='#dce1e8';c.font='600 23px "Space Grotesk",sans-serif';c.fillText('T H E   A R C H I V E',mid,222);
+      c.textAlign='right';c.fillStyle='#f4f3f1';c.font='700 104px "Space Grotesk",sans-serif';c.fillText('EPISODE',mid+65,340);
+      c.textAlign='left';c.fillStyle='#ed35d4';c.font='700 118px "Space Grotesk",sans-serif';c.fillText(number,mid+82,340);
+      c.textAlign='center';c.fillStyle='#c9d2dd';c.font='500 25px "Space Grotesk",sans-serif';c.fillText(year,mid,390);
+      rr(c,innerX,435,innerW,62,31);const pg=c.createLinearGradient(0,435,0,497);pg.addColorStop(0,'#f4f5f6');pg.addColorStop(1,'#cdd2d7');c.fillStyle=pg;c.fill();
+      c.fillStyle='#10151d';c.beginPath();c.moveTo(innerX+27,452);c.lineTo(innerX+27,480);c.lineTo(innerX+48,466);c.closePath();c.fill();
+      c.fillStyle='#202733';c.font='500 18px "Space Grotesk",sans-serif';c.textAlign='left';c.fillText('THE FULL EPISODE',innerX+70,472);
+      c.fillStyle='#9aa1a9';rr(c,innerX+280,462,innerW-325,7,4);c.fill();
+      const hy=580;c.strokeStyle='#ed35d4';c.lineWidth=3;c.beginPath();c.moveTo(innerX,hy-12);c.lineTo(440,hy-12);c.moveTo(960,hy-12);c.lineTo(innerX+innerW,hy-12);c.stroke();
+      c.textAlign='center';c.fillStyle='#f2f1ef';c.font='700 42px "Space Grotesk",sans-serif';c.fillText('T R A C K L I S T',mid,hy);
+      let y=635;rows.forEach((row,i)=>{c.textAlign='left';c.fillStyle='#ed35d4';c.font='700 25px "Space Grotesk",sans-serif';c.fillText(String(i+1).padStart(2,'0'),innerX+14,y+34);c.fillStyle='#f5f4f2';c.font='500 '+fontSize+'px "Manrope",sans-serif';row.lines.forEach((line,j)=>c.fillText(line,innerX+105,y+34+j*lineH));y+=heights[i];c.strokeStyle='rgba(226,231,236,.28)';c.lineWidth=1;c.beginPath();c.moveTo(innerX+5,y);c.lineTo(innerX+innerW-5,y);c.stroke();});
+      c.textAlign='center';c.fillStyle='rgba(235,239,244,.68)';c.font='500 13px "Space Grotesk",sans-serif';c.fillText('SELECTED WITH FEELING. PLAYED WITH PURPOSE.',mid,H-104);
+      const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));if(!blob)throw new Error('PNG creation failed');
+      const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='thefinal-radiomix-episode-'+slug(number)+'-tracklist.png';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+      button.innerHTML='<span>✓</span> PLAQUE DOWNLOADED';setTimeout(()=>{button.innerHTML=original;button.disabled=false;},2200);
+    }catch(error){console.error(error);button.innerHTML='<span>!</span> DOWNLOAD FAILED';button.disabled=false;}
+  });
+})();
+</script>
 </body>
 </html>
