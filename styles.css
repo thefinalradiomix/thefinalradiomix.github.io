@@ -993,3 +993,35 @@ body.archive-page::before{
   .archive-page .archive-plaque .collection-track{grid-template-columns:30px minmax(0,1fr);gap:10px;padding:12px 0}
   .archive-page .archive-plaque .collection-track h4{font-size:13px}
 }
+
+
+/* THE COLLECTION — open complete YouTube playlists instead of embedded players */
+.collection-playlist-link{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  color:#dce8f8;
+  font:700 9px "Space Grotesk",sans-serif;
+  letter-spacing:.2em;
+  background:
+    radial-gradient(ellipse at 50% 50%,rgba(35,91,151,.22),transparent 68%),
+    linear-gradient(145deg,rgba(18,31,49,.92),rgba(6,11,19,.96));
+  transition:border-color .25s ease,background .25s ease,transform .25s ease;
+}
+.collection-playlist-link span{
+  padding-bottom:7px;
+  border-bottom:1px solid rgba(169,207,255,.42);
+}
+.collection-playlist-link b{
+  color:#a9cfff;
+  font:400 19px Manrope,sans-serif;
+  transition:transform .25s ease;
+}
+.collection-playlist-link:hover{
+  border-color:rgba(111,179,255,.72);
+  background:
+    radial-gradient(ellipse at 50% 50%,rgba(35,112,190,.3),transparent 68%),
+    linear-gradient(145deg,rgba(20,42,67,.96),rgba(6,11,19,.98));
+}
+.collection-playlist-link:hover b{transform:translate(3px,-3px)}
