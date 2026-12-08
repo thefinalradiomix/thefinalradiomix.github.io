@@ -884,3 +884,112 @@ body.archive-page::before{
 .archive-download-button:disabled{opacity:.65;cursor:wait;transform:none}
 .archive-download-note{color:#8795a9;font:500 8px "Space Grotesk",sans-serif;letter-spacing:.13em}
 @media(max-width:760px){.archive-page .archive-tracklist .collection-track{padding:11px 0;gap:10px}.archive-page .archive-tracklist .collection-track h4{font-size:14px}.archive-download-row{align-items:flex-start;flex-direction:column;gap:10px}}
+
+/* THE ARCHIVE — integrated marble episode plaque */
+.archive-page .archive-episode[open] .archive-episode-content.archive-plaque{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  margin:4px 0 24px;
+  padding:34px clamp(22px,5vw,68px) 42px;
+  border:1px solid rgba(220,225,232,.48);
+  border-radius:3px;
+  background:
+    radial-gradient(ellipse at 18% 12%,rgba(255,255,255,.17),transparent 34%),
+    radial-gradient(ellipse at 82% 72%,rgba(0,0,0,.25),transparent 45%),
+    repeating-linear-gradient(117deg,transparent 0 46px,rgba(239,243,247,.055) 47px,transparent 49px 91px),
+    linear-gradient(132deg,#555a60 0%,#34393f 34%,#454a50 63%,#292e34 100%);
+  box-shadow:inset 0 0 0 8px rgba(8,12,18,.2),inset 0 0 0 10px rgba(226,232,238,.12),0 18px 42px rgba(0,0,0,.28);
+}
+.archive-page .archive-plaque::before,
+.archive-page .archive-plaque::after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  pointer-events:none;
+  inset:-25%;
+  opacity:.45;
+  background:
+    linear-gradient(154deg,transparent 0 28%,rgba(236,240,244,.15) 28.1%,transparent 28.35% 54%,rgba(8,12,18,.22) 54.15%,transparent 54.4%),
+    linear-gradient(24deg,transparent 0 43%,rgba(236,240,244,.10) 43.1%,transparent 43.3% 70%,rgba(8,12,18,.16) 70.1%,transparent 70.35%);
+  transform:rotate(-8deg);
+}
+.archive-page .archive-plaque::after{opacity:.22;transform:rotate(13deg) scale(1.08)}
+.archive-plaque-brand{
+  color:#f0f1f1;
+  text-align:center;
+  font:500 15px "Space Grotesk",sans-serif;
+  letter-spacing:.28em;
+}
+.archive-plaque-brand span{font-weight:700;color:#fff}
+.archive-plaque-edition{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  padding:26px 0 24px;
+}
+.archive-plaque-edition>span{
+  color:#e4b7ed;
+  font:700 10px "Space Grotesk",sans-serif;
+  letter-spacing:.42em;
+  margin-bottom:12px;
+}
+.archive-plaque-edition strong{
+  color:#f5f3ef;
+  font:700 clamp(32px,5vw,58px)/1 "Space Grotesk",sans-serif;
+  letter-spacing:.025em;
+}
+.archive-plaque-edition em{color:#ef79df;font-style:normal}
+.archive-plaque-edition small{
+  margin-top:12px;
+  color:rgba(245,245,245,.72);
+  font:500 10px "Space Grotesk",sans-serif;
+  letter-spacing:.24em;
+}
+.archive-plaque-player{
+  max-width:760px;
+  margin:0 auto 30px;
+  padding:15px 18px 13px;
+  border:1px solid rgba(255,255,255,.42);
+  border-radius:3px;
+  background:rgba(13,18,25,.28);
+  backdrop-filter:blur(3px);
+}
+.archive-plaque-player-label{
+  display:block;
+  color:#f0d7ef;
+  font:700 9px "Space Grotesk",sans-serif;
+  letter-spacing:.2em;
+  margin-bottom:9px;
+}
+.archive-plaque-player audio{display:block;width:100%;height:42px}
+.archive-page .archive-plaque .archive-tracklist{max-width:760px;margin:0 auto}
+.archive-page .archive-plaque .collection-group-label{
+  color:#f0c5ec;
+  text-align:center;
+  font:700 13px "Space Grotesk",sans-serif;
+  letter-spacing:.32em;
+  padding:0 0 15px;
+  margin:0 0 4px;
+  border-bottom:1px solid rgba(255,255,255,.3);
+}
+.archive-page .archive-plaque .collection-track{
+  grid-template-columns:42px minmax(0,1fr);
+  gap:15px;
+  padding:13px 4px;
+  border-bottom:1px solid rgba(255,255,255,.17);
+}
+.archive-page .archive-plaque .collection-track h4{
+  color:#f5f4f1;
+  font:400 15px/1.5 Manrope,sans-serif;
+  margin:0;
+}
+.archive-page .archive-plaque .track-index{color:#f0a2e8;font-size:11px}
+@media(max-width:760px){
+  .archive-page .archive-episode[open] .archive-episode-content.archive-plaque{padding:27px 17px 30px}
+  .archive-plaque-brand{font-size:12px}
+  .archive-plaque-edition{padding:23px 0 20px}
+  .archive-page .archive-plaque .collection-track{grid-template-columns:30px minmax(0,1fr);gap:10px;padding:12px 0}
+  .archive-page .archive-plaque .collection-track h4{font-size:13px}
+}
