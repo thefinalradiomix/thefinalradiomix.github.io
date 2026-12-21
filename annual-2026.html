@@ -11,33 +11,49 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=annual-2026-preview">
   <style>
-    .annual-page{min-height:100vh;background:#070b12;color:#edf1f7}
-    .annual-page::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 0%,rgba(38,63,105,.26),transparent 55%),linear-gradient(180deg,#070b12,#090f19 55%,#070a10)}
-    .annual-main{width:min(920px,88%);margin:0 auto;padding:154px 0 90px}
-    .annual-heading{padding:0 0 30px;margin-bottom:28px;border-bottom:1px solid rgba(174,196,225,.16)}
-    .annual-heading h1{font:400 clamp(44px,7vw,78px)/.95 Manrope,sans-serif;letter-spacing:-.055em;margin:15px 0;color:#edf1f7}
-    .annual-heading h1 span{color:#aab8cc}
-    .annual-subtitle{color:#9ba8bb;font-size:12px;letter-spacing:.14em}
-    .annual-plaque{position:relative;overflow:hidden;padding:clamp(25px,5vw,58px);border:1px solid rgba(174,196,225,.25);background:radial-gradient(ellipse at 18% 12%,rgba(255,255,255,.07),transparent 34%),linear-gradient(145deg,rgba(18,29,45,.96),rgba(7,12,20,.98));box-shadow:0 18px 48px rgba(0,0,0,.22)}
-    .annual-brand{text-align:center;font:500 13px "Space Grotesk",sans-serif;letter-spacing:.3em;color:#e7edf6}
-    .annual-edition{text-align:center;padding:35px 0 29px}
-    .annual-edition .eyebrow{color:#d5a5ef}
-    .annual-edition h2{font:500 clamp(34px,6vw,58px)/1 "Space Grotesk",sans-serif;letter-spacing:-.04em;margin:12px 0}
-    .annual-edition p:last-child{font-size:10px;letter-spacing:.2em;color:#aebbd0}
-    .annual-player{max-width:760px;margin:0 auto 34px;padding:18px;border:1px solid rgba(174,196,225,.22);background:rgba(4,8,15,.42)}
-    .annual-player-label{display:block;color:#a9cfff;font:700 9px "Space Grotesk",sans-serif;letter-spacing:.2em;margin-bottom:12px}
-    .player-pending{min-height:48px;display:flex;align-items:center;justify-content:center;text-align:center;color:#8f9caf;font-size:11px;letter-spacing:.08em}
-    .annual-tracklist{max-width:760px;margin:0 auto}
-    .annual-tracklist h3{text-align:center;color:#d5a5ef;font:700 12px "Space Grotesk",sans-serif;letter-spacing:.3em;padding:0 0 16px;margin:0 0 4px;border-bottom:1px solid rgba(174,196,225,.25)}
-    .track{display:grid;grid-template-columns:38px minmax(0,1fr);align-items:center;gap:14px;padding:14px 3px;border-bottom:1px solid rgba(174,196,225,.12)}
-    .track-number{font:500 11px "Space Grotesk",sans-serif;color:#91bfff;letter-spacing:.08em}
-    .track-name{font:400 14px/1.55 Manrope,sans-serif;color:#edf1f7}
-    .track-of-year{grid-template-columns:38px minmax(0,1fr) auto;background:linear-gradient(90deg,rgba(213,165,239,.1),rgba(22,119,255,.04));margin:8px -12px 0;padding:17px 15px;border:1px solid rgba(213,165,239,.34)}
-    .track-of-year .track-number{color:#ef9be7}
-    .track-award{color:#e8a4e7;font:700 8px "Space Grotesk",sans-serif;letter-spacing:.13em;text-align:right}
-    .annual-back{margin-top:32px;text-align:center}
+    .annual-page{min-height:100vh;background:#050812;color:#edf1f7;overflow-x:hidden}
+    .annual-page::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 50% 25%,rgba(17,92,139,.24),transparent 42%),radial-gradient(ellipse at 8% 52%,rgba(191,0,126,.17),transparent 38%),radial-gradient(ellipse at 92% 70%,rgba(0,142,210,.16),transparent 38%),linear-gradient(180deg,#050711 0%,#07101d 48%,#050812 100%)}
+    .annual-page::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.22;background-image:radial-gradient(#b8d9ff 0.55px,transparent .7px);background-size:39px 39px;mask-image:linear-gradient(to bottom,black,transparent 80%)}
+    .annual-main{width:min(1040px,90%);margin:0 auto;padding:128px 0 78px}
+    .annual-hero{position:relative;min-height:365px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;isolation:isolate;overflow:hidden;margin:0 0 24px}
+    .annual-hero::before{content:"";position:absolute;z-index:-2;left:-18%;right:-18%;bottom:26px;height:145px;background:radial-gradient(ellipse at 50% 100%,rgba(255,255,255,.92) 0,rgba(255,83,205,.36) 2%,rgba(0,207,255,.25) 13%,transparent 62%);filter:blur(8px)}
+    .annual-hero::after{content:"";position:absolute;z-index:-1;left:-20%;right:-20%;bottom:30px;height:125px;border-top:2px solid rgba(0,218,255,.8);border-radius:50%;transform:rotate(-2deg);box-shadow:0 -8px 26px rgba(0,211,255,.2),0 -18px 48px rgba(255,0,176,.12)}
+    .annual-kicker{font:500 10px "Space Grotesk",sans-serif;letter-spacing:.42em;color:#d4ddeb;margin:0 0 16px}
+    .annual-hero h1{font:500 clamp(54px,9vw,100px)/.9 "Space Grotesk",sans-serif;letter-spacing:-.07em;margin:0;color:#f5f7fb;text-shadow:0 4px 28px rgba(0,0,0,.4)}
+    .annual-hero h1 span{color:#f20ba9;text-shadow:0 0 28px rgba(242,11,169,.35)}
+    .annual-hero-sub{font:500 12px "Space Grotesk",sans-serif;letter-spacing:.55em;color:#d9e2ef;margin:20px 0 0}
+    .annual-eq{display:flex;align-items:center;gap:6px;height:42px;margin-top:24px}
+    .annual-eq i{display:block;width:5px;border-radius:8px;background:linear-gradient(#00dcff,#ed1cac);box-shadow:0 0 14px rgba(0,211,255,.45)}
+    .annual-eq i:nth-child(1),.annual-eq i:nth-child(7){height:13px}.annual-eq i:nth-child(2),.annual-eq i:nth-child(6){height:25px}.annual-eq i:nth-child(3),.annual-eq i:nth-child(5){height:34px}.annual-eq i:nth-child(4){height:42px}
+    .annual-capsule{position:absolute;width:100px;height:38px;border:2px solid #e8caff;border-radius:30px;transform:rotate(-34deg);background:linear-gradient(90deg,rgba(232,40,198,.35) 0 49%,rgba(0,196,255,.22) 50%);box-shadow:0 0 13px #d31acb,0 0 35px rgba(0,205,255,.42),inset 0 0 13px rgba(255,255,255,.28)}
+    .annual-capsule::after{content:"";position:absolute;left:50%;top:1px;bottom:1px;border-left:1px solid rgba(255,255,255,.8)}
+    .capsule-one{left:5%;top:72px;width:118px;height:44px;transform:rotate(32deg)}
+    .capsule-two{right:7%;top:58px;width:104px;height:39px;transform:rotate(-29deg)}
+    .capsule-three{left:23%;top:168px;width:57px;height:22px;transform:rotate(25deg);opacity:.85}
+    .capsule-four{right:24%;top:170px;width:62px;height:23px;transform:rotate(-28deg);opacity:.85}
+    .music-note{position:absolute;font-family:Georgia,serif;font-size:40px;line-height:1;color:#00d9ff;text-shadow:0 0 12px #00d9ff,0 0 28px rgba(0,217,255,.65)}
+    .note-one{left:14%;top:42px}.note-two{right:16%;top:48px;color:#ed2dbb;text-shadow:0 0 12px #ed2dbb,0 0 28px rgba(237,45,187,.65)}.note-three{left:34%;top:125px;font-size:28px;color:#ed2dbb}.note-four{right:34%;top:125px;font-size:28px}
+    .annual-heading{display:none}
+    .annual-plaque{position:relative;overflow:hidden;padding:clamp(22px,4vw,42px);border:1px solid rgba(157,188,225,.3);border-radius:20px;background:linear-gradient(145deg,rgba(7,15,29,.91),rgba(4,9,18,.94));box-shadow:0 20px 65px rgba(0,0,0,.35),0 0 50px rgba(0,146,220,.07)}
+    .annual-brand{text-align:center;font:500 11px "Space Grotesk",sans-serif;letter-spacing:.34em;color:#e7edf6}
+    .annual-edition{text-align:center;padding:12px 0 22px}
+    .annual-edition .eyebrow{color:#e5a5e5}
+    .annual-edition h2{font:500 clamp(27px,4vw,42px)/1 "Space Grotesk",sans-serif;letter-spacing:-.04em;margin:10px 0}
+    .annual-edition p:last-child{font-size:9px;letter-spacing:.22em;color:#aebbd0}
+    .annual-player{max-width:850px;margin:0 auto 30px;padding:17px 20px;border:1px solid rgba(173,194,225,.27);border-radius:15px;background:rgba(4,8,16,.68);box-shadow:0 8px 28px rgba(0,0,0,.22)}
+    .annual-player-label{display:block;color:#a9dfff;font:700 9px "Space Grotesk",sans-serif;letter-spacing:.2em;margin-bottom:12px}
+    .annual-player audio{accent-color:#ed16ad}
+    .annual-tracklist{max-width:850px;margin:0 auto}
+    .annual-tracklist h3{text-align:left;color:#f2d9f0;font:700 12px "Space Grotesk",sans-serif;letter-spacing:.34em;padding:0 0 14px;margin:0 0 4px;border-bottom:1px solid rgba(174,196,225,.25)}
+    .track{display:grid;grid-template-columns:38px minmax(0,1fr);align-items:center;gap:14px;padding:12px 4px;border-bottom:1px solid rgba(174,196,225,.12)}
+    .track-number{font:500 11px "Space Grotesk",sans-serif;color:#75dfff;letter-spacing:.08em}
+    .track-name{font:400 13px/1.5 Manrope,sans-serif;color:#edf1f7}
+    .track-of-year{grid-template-columns:38px minmax(0,1fr) auto;background:linear-gradient(90deg,rgba(235,16,167,.28),rgba(0,190,255,.13));margin:8px -12px 0;padding:16px 15px;border:1px solid rgba(239,71,201,.62);border-radius:10px;box-shadow:0 0 24px rgba(231,17,170,.12)}
+    .track-of-year .track-number{color:#ff9ce5}
+    .track-award{color:#fff;font:700 8px "Space Grotesk",sans-serif;letter-spacing:.13em;text-align:right;padding:8px 12px;border:1px solid #ed31c1;border-radius:20px;box-shadow:0 0 14px rgba(237,49,193,.25)}
+    .annual-back{margin-top:30px;text-align:center}
     .annual-back a{color:#a9cfff;font-size:9px;font-weight:700;letter-spacing:.16em}
-    @media(max-width:620px){.annual-main{padding:122px 0 65px}.annual-plaque{padding:25px 16px}.track{grid-template-columns:29px minmax(0,1fr);gap:10px;padding:12px 0}.track-name{font-size:13px}.track-of-year{grid-template-columns:29px minmax(0,1fr);margin:8px -7px 0;padding:14px 9px}.track-award{grid-column:2;text-align:left;margin-top:1px}.annual-edition{padding:28px 0 23px}}
+    @media(max-width:620px){.annual-main{padding:105px 0 55px}.annual-hero{min-height:300px;margin-bottom:12px}.annual-capsule{transform:scale(.7) rotate(-30deg)}.capsule-one{left:-15px;top:66px}.capsule-two{right:-18px;top:55px}.capsule-three{left:15%;top:172px}.capsule-four{right:14%;top:175px}.music-note{font-size:30px}.note-one{left:10%;top:35px}.note-two{right:10%;top:36px}.note-three,.note-four{top:135px}.annual-hero h1{font-size:clamp(48px,13vw,72px)}.annual-hero-sub{font-size:9px;letter-spacing:.36em}.annual-plaque{padding:22px 13px;border-radius:14px}.annual-player{padding:14px 12px}.track{grid-template-columns:27px minmax(0,1fr);gap:8px;padding:11px 0}.track-name{font-size:12px}.track-of-year{grid-template-columns:27px minmax(0,1fr);margin:8px -6px 0;padding:13px 8px}.track-award{grid-column:2;text-align:left;justify-self:start;margin-top:2px}.annual-edition{padding:8px 0 18px}}
   </style>
 </head>
 <body class="annual-page">
@@ -50,11 +66,20 @@
     </nav>
   </header>
   <main class="annual-main">
-    <div class="annual-heading">
-      <p class="eyebrow">THEFINAL RADIOMIX / YEARLY SPECIAL</p>
+    <section class="annual-hero" aria-label="ANUAL 2026 — The Year Mix">
+      <span class="annual-capsule capsule-one" aria-hidden="true"></span>
+      <span class="annual-capsule capsule-two" aria-hidden="true"></span>
+      <span class="annual-capsule capsule-three" aria-hidden="true"></span>
+      <span class="annual-capsule capsule-four" aria-hidden="true"></span>
+      <span class="music-note note-one" aria-hidden="true">♫</span>
+      <span class="music-note note-two" aria-hidden="true">♪</span>
+      <span class="music-note note-three" aria-hidden="true">♬</span>
+      <span class="music-note note-four" aria-hidden="true">♫</span>
+      <p class="annual-kicker">THEFINAL RADIOMIX</p>
       <h1>ANUAL <span>2026</span></h1>
-      <p class="annual-subtitle">THE YEAR MIX · 27 SELECTED TRACKS</p>
-    </div>
+      <p class="annual-hero-sub">THE YEAR MIX</p>
+      <div class="annual-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </section>
     <section class="annual-plaque" aria-label="ANUAL 2026 session and tracklist">
       <div class="annual-brand">THEFINAL <strong>RADIOMIX</strong></div>
       <div class="annual-edition">
