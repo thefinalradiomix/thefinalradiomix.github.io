@@ -3,48 +3,54 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080a10">
-  <meta name="description" content="Thefinal Radiomix — ANUAL 2026. Tune of the Year, The Year Mix and Antena Aldaia.">
+  <meta name="theme-color" content="#070a12">
+  <meta name="description" content="Thefinal Radiomix — ANUAL 2026. The year's selection, Antena Aldaia and The Year Mix.">
   <title>ANUAL 2026 | Thefinal Radiomix</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=annual-2026-preview">
   <style>
-    .annual-hub{min-height:100vh;color:#f2ebdd;background:radial-gradient(ellipse at 50% 8%,rgba(28,66,103,.25),transparent 48%),linear-gradient(180deg,rgba(5,8,14,.91),rgba(7,11,18,.96))}
-    .annual-hub::before{background-image:linear-gradient(180deg,rgba(5,8,14,.48),rgba(5,8,14,.82)),url("assets/hero-platinum.webp")}
-    .annual-hub-main{width:min(1120px,88%);margin:0 auto;padding:155px 0 100px}
-    .annual-hub-intro{text-align:center;margin:0 auto 62px}
-    .annual-hub-kicker{font:600 10px "Space Grotesk",sans-serif;letter-spacing:.28em;color:#aeb6c4;margin:0 0 22px}
-    .annual-hub-title{font:300 clamp(54px,9vw,100px)/.9 Manrope,sans-serif;letter-spacing:-.065em;margin:0;color:#f2ebdd}
-    .annual-hub-title span{color:#aeb6c4}
-    .annual-hub-subtitle{font:400 11px "Space Grotesk",sans-serif;letter-spacing:.24em;color:#aeb6c4;margin:24px 0 0}
-    .annual-orbit{width:160px;height:2px;margin:29px auto 0;background:linear-gradient(90deg,transparent,#a9cfff,#d5a5ef,transparent);box-shadow:0 0 16px rgba(111,179,255,.55)}
-    .annual-galletas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:stretch}
-    .annual-galleta{position:relative;min-height:340px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:27px 25px 24px;border:1px solid rgba(174,196,225,.23);background:linear-gradient(145deg,rgba(17,27,42,.94),rgba(7,12,20,.96));box-shadow:0 18px 50px rgba(0,0,0,.24);transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease}
-    .annual-galleta:hover{transform:translateY(-5px);border-color:rgba(169,207,255,.62);box-shadow:0 22px 60px rgba(0,0,0,.32),0 0 28px rgba(22,119,255,.08)}
-    .annual-galleta::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 80% 16%,rgba(213,165,239,.12),transparent 42%)}
-    .annual-galleta-top,.annual-galleta-bottom{position:relative;z-index:1}
-    .annual-galleta-number{font:600 9px "Space Grotesk",sans-serif;letter-spacing:.22em;color:#91bfff}
-    .annual-galleta-art{height:145px;display:flex;align-items:center;justify-content:center;position:relative;margin:8px 0 18px}
-    .capsule{width:104px;height:42px;border-radius:30px;transform:rotate(-32deg);position:relative;overflow:hidden;border:1px solid rgba(235,243,255,.8);background:linear-gradient(135deg,rgba(235,243,255,.94) 0 49%,rgba(91,167,255,.88) 50% 100%);box-shadow:0 0 22px rgba(91,167,255,.42),0 0 55px rgba(213,165,239,.18),inset 0 2px 8px rgba(255,255,255,.55)}
-    .capsule::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:rgba(12,22,38,.45)}
-    .capsule.second{width:76px;height:31px;transform:translate(31px,36px) rotate(27deg);opacity:.72;background:linear-gradient(135deg,#d9a2e8 0 49%,#263d63 50% 100%);filter:blur(.1px)}
-    .music-note{position:absolute;font:400 35px Georgia,serif;color:#d5a5ef;text-shadow:0 0 16px rgba(213,165,239,.65)}
-    .note-one{transform:translate(-65px,-36px) rotate(-12deg);font-size:28px;color:#a9cfff}
-    .note-two{transform:translate(70px,28px) rotate(10deg);font-size:25px}
-    .annual-galleta h2{font:500 clamp(23px,2.4vw,30px)/1.08 "Space Grotesk",sans-serif;letter-spacing:-.035em;margin:0 0 12px;color:#f2ebdd}
-    .annual-galleta p{font:400 12px/1.7 "DM Sans",sans-serif;color:#aeb6c4;margin:0;max-width:290px}
-    .annual-galleta-link{display:inline-flex;align-items:center;gap:14px;margin-top:22px;color:#a9cfff;font:700 9px "Space Grotesk",sans-serif;letter-spacing:.17em}
-    .annual-galleta-link span{font-size:17px;transition:transform .2s}
+    .annual-hub{min-height:100vh;color:#f2ebdd;background:#070a12;position:relative;isolation:isolate;overflow:hidden}
+    .annual-hub::before{content:"";position:fixed;inset:0;z-index:-2;background:linear-gradient(180deg,rgba(4,7,14,.62),rgba(4,7,14,.76)),url("assets/hero-platinum.webp") center/cover no-repeat}
+    .annual-hub::after{content:"";position:fixed;inset:-18% -10%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 77% 18%,rgba(0,183,255,.18),transparent 30%),radial-gradient(ellipse at 18% 68%,rgba(232,0,180,.17),transparent 31%),radial-gradient(ellipse at 53% 92%,rgba(0,107,255,.12),transparent 35%)}
+    .annual-hub-main{width:min(1420px,90%);margin:0 auto;padding:135px 0 90px}
+    .annual-hub-intro{margin:0 0 44px;position:relative}
+    .annual-hub-kicker{font:600 10px "Space Grotesk",sans-serif;letter-spacing:.3em;color:#c0ccdc;margin:0 0 18px}
+    .annual-hub-title{font:300 clamp(54px,8vw,104px)/.9 Manrope,sans-serif;letter-spacing:-.07em;margin:0;color:#f4f5f8}
+    .annual-hub-title span{color:#e51bb8;text-shadow:0 0 28px rgba(229,27,184,.24)}
+    .annual-hub-subtitle{font:500 10px "Space Grotesk",sans-serif;letter-spacing:.32em;color:#b5c3d6;margin:21px 0 0}
+    .annual-orbit{width:125px;height:2px;margin:24px 0 0;background:linear-gradient(90deg,#e51bb8,#00c7f5);box-shadow:0 0 18px rgba(0,199,245,.5)}
+    .annual-layout{display:grid;grid-template-columns:1.04fr .96fr;gap:24px;align-items:stretch}
+    .annual-galleta{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;min-height:390px;padding:28px 30px 25px;border:1px solid rgba(172,205,235,.32);background:linear-gradient(145deg,rgba(8,17,31,.86),rgba(5,9,18,.91));box-shadow:0 22px 65px rgba(0,0,0,.32),inset 0 0 38px rgba(60,144,220,.045);transition:transform .28s,border-color .28s,box-shadow .28s}
+    .annual-galleta:hover{transform:translateY(-4px);border-color:rgba(0,205,255,.7);box-shadow:0 25px 70px rgba(0,0,0,.4),0 0 28px rgba(0,184,255,.1)}
+    .annual-galleta::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 85% 12%,rgba(0,195,255,.18),transparent 43%),radial-gradient(ellipse at 12% 100%,rgba(228,0,180,.13),transparent 48%)}
+    .annual-galleta--year{min-height:390px}
+    .annual-side{display:grid;grid-template-rows:1fr 1fr;gap:24px}
+    .annual-side .annual-galleta{min-height:183px}
+    .annual-galleta-number{font:600 9px "Space Grotesk",sans-serif;letter-spacing:.23em;color:#9bdcff}
+    .annual-galleta h2{font:400 clamp(27px,3vw,42px)/1.04 Manrope,sans-serif;letter-spacing:-.045em;margin:18px 0 12px;color:#f4f5f8}
+    .annual-galleta p{font:400 12px/1.7 "DM Sans",sans-serif;color:#c0c9d6;margin:0;max-width:440px}
+    .annual-galleta-link{display:inline-flex;align-items:center;gap:14px;margin-top:24px;color:#a8ddff;font:700 9px "Space Grotesk",sans-serif;letter-spacing:.17em}
+    .annual-galleta-link span{font-size:18px;transition:transform .2s}
     .annual-galleta:hover .annual-galleta-link span{transform:translate(3px,-3px)}
-    .annual-galleta--year{background:radial-gradient(ellipse at 50% 38%,rgba(213,165,239,.11),transparent 55%),linear-gradient(145deg,rgba(22,25,43,.96),rgba(7,12,20,.97))}
-    .annual-galleta--mix{background:radial-gradient(ellipse at 50% 38%,rgba(22,119,255,.13),transparent 55%),linear-gradient(145deg,rgba(13,25,42,.96),rgba(7,12,20,.97))}
-    .annual-galleta--radio{background:radial-gradient(ellipse at 50% 38%,rgba(125,170,208,.12),transparent 55%),linear-gradient(145deg,rgba(19,27,39,.96),rgba(7,12,20,.97))}
-    .annual-hub-back{text-align:center;margin-top:45px}
-    .annual-hub-back a{font:600 9px "Space Grotesk",sans-serif;letter-spacing:.18em;color:#8998ad}
-    @media(max-width:850px){.annual-galletas{grid-template-columns:1fr;max-width:560px;margin:0 auto}.annual-galleta{min-height:290px}.annual-galleta-art{height:112px;margin:2px 0 10px}.annual-hub-intro{margin-bottom:40px}}
-    @media(max-width:760px){.annual-hub-main{padding:120px 0 70px}.annual-galleta{padding:23px 21px 22px;min-height:275px}.annual-hub-title{font-size:clamp(52px,15vw,76px)}.annual-hub-subtitle{font-size:9px;letter-spacing:.17em}}
+    .annual-art{height:170px;position:relative;display:flex;align-items:center;justify-content:center;margin:15px 0 4px;overflow:hidden}
+    .annual-art::before,.annual-art::after{content:"";position:absolute;width:230px;height:230px;border:1px solid rgba(0,196,255,.5);border-radius:50%;transform:rotateX(68deg) rotate(-25deg);box-shadow:0 0 26px rgba(0,196,255,.13),inset 0 0 26px rgba(0,196,255,.08)}
+    .annual-art::after{width:170px;height:170px;border-color:rgba(232,20,184,.55);transform:rotateX(68deg) rotate(34deg);box-shadow:0 0 24px rgba(232,20,184,.15)}
+    .annual-art-mark{position:relative;z-index:1;font:300 82px/1 Manrope,sans-serif;color:#e8f7ff;text-shadow:0 0 20px rgba(0,200,255,.65),0 0 48px rgba(225,0,185,.3)}
+    .annual-art-radio{height:60px;width:60px;border:1px solid #00c8f4;border-radius:50%;display:grid;place-items:center;color:#8cecff;font-size:26px;box-shadow:0 0 0 12px rgba(0,200,244,.06),0 0 0 25px rgba(0,200,244,.035),0 0 25px rgba(0,200,244,.35)}
+    .annual-art-brand{font:600 25px "Space Grotesk",sans-serif;letter-spacing:.08em;color:#e8f5ff;text-shadow:0 0 20px rgba(0,185,255,.25)}
+    .annual-art-brand span{color:#ed35bd}
+    .annual-side .annual-art{position:absolute;right:26px;top:50%;transform:translateY(-50%);width:125px;height:120px;margin:0;opacity:.85}
+    .annual-side .annual-art::before{width:105px;height:105px}
+    .annual-side .annual-art::after{width:72px;height:72px}
+    .annual-side .annual-art-mark{font-size:47px}
+    .annual-side .annual-galleta h2{font-size:clamp(23px,2.4vw,32px);margin:14px 0 8px}
+    .annual-side .annual-galleta p{max-width:68%}
+    .annual-hub-back{text-align:center;margin-top:42px}
+    .annual-hub-back a{font:600 9px "Space Grotesk",sans-serif;letter-spacing:.18em;color:#a5b4c8}
+    @media(max-width:850px){.annual-layout{grid-template-columns:1fr}.annual-galleta--year{min-height:340px}.annual-side{grid-template-rows:auto auto}.annual-side .annual-galleta{min-height:190px}}
+    @media(max-width:600px){.annual-hub-main{width:88%;padding:115px 0 65px}.annual-hub-intro{margin-bottom:32px}.annual-hub-subtitle{font-size:8px;letter-spacing:.2em}.annual-galleta{padding:23px 20px 21px}.annual-galleta--year{min-height:320px}.annual-art{height:125px}.annual-side .annual-galleta{min-height:190px}.annual-side .annual-art{right:12px;width:85px;opacity:.6}.annual-side .annual-galleta p{max-width:75%}}
     @media(prefers-reduced-motion:reduce){.annual-galleta{transition:none}}
   </style>
 </head>
@@ -59,47 +65,43 @@
   </header>
   <main class="annual-hub-main">
     <header class="annual-hub-intro">
-      <p class="annual-hub-kicker">THEFINAL RADIOMIX / YEARLY SPECIAL</p>
+      <p class="annual-hub-kicker">THE YEAR'S SELECTION</p>
       <h1 class="annual-hub-title">ANUAL <span>2026</span></h1>
-      <p class="annual-hub-subtitle">ONE YEAR · THREE WAYS TO FEEL THE MUSIC</p>
+      <p class="annual-hub-subtitle">THEFINAL RADIOMIX · ONE YEAR IN MUSIC</p>
       <div class="annual-orbit" aria-hidden="true"></div>
     </header>
-    <section class="annual-galletas" aria-label="ANUAL 2026">
+    <section class="annual-layout" aria-label="ANUAL 2026">
       <a class="annual-galleta annual-galleta--year" href="https://www.youtube.com/playlist?list=PLL8OHLHF6DOo" target="_blank" rel="noopener">
-        <div class="annual-galleta-top">
+        <div>
           <span class="annual-galleta-number">01 / THE YEAR'S SELECTION</span>
-          <div class="annual-galleta-art" aria-hidden="true">
-            <span class="music-note note-one">♪</span><span class="capsule"></span><span class="capsule second"></span><span class="music-note note-two">♫</span>
-          </div>
+          <div class="annual-art" aria-hidden="true"><span class="annual-art-mark">♫</span></div>
           <h2>TUNE OF THE YEAR</h2>
           <p>La selección que recoge los temas ganadores y el sonido de cada año.</p>
         </div>
         <span class="annual-galleta-link">EXPLORE THE PLAYLIST <span>↗</span></span>
       </a>
-      <a class="annual-galleta annual-galleta--mix" href="annual-2026.html">
-        <div class="annual-galleta-top">
-          <span class="annual-galleta-number">02 / THE ANNUAL MIXTAPE</span>
-          <div class="annual-galleta-art" aria-hidden="true">
-            <span class="music-note note-one">♫</span><span class="capsule"></span><span class="capsule second"></span><span class="music-note note-two">♪</span>
+      <div class="annual-side">
+        <a class="annual-galleta" href="https://www.antenaaldaia.com/programes/74/anual-extended/" target="_blank" rel="noopener">
+          <div>
+            <span class="annual-galleta-number">02 / RADIO BROADCAST</span>
+            <h2>ANTENA ALDAIA</h2>
+            <p>ANUAL en la web de la emisora. Escucha la emisión original.</p>
           </div>
-          <h2>THE YEAR MIX</h2>
-          <p>Una sesión completa. Reproductor y tracklist, sin vídeos individuales.</p>
-        </div>
-        <span class="annual-galleta-link">LISTEN TO THE MIX <span>↗</span></span>
-      </a>
-      <a class="annual-galleta annual-galleta--radio" href="https://www.antenaaldaia.com/programes/74/anual-extended/" target="_blank" rel="noopener">
-        <div class="annual-galleta-top">
-          <span class="annual-galleta-number">03 / RADIO BROADCAST</span>
-          <div class="annual-galleta-art" aria-hidden="true">
-            <span class="music-note note-one">♪</span><span class="capsule"></span><span class="capsule second"></span><span class="music-note note-two">♫</span>
+          <div class="annual-art" aria-hidden="true"><span class="annual-art-radio">⌁</span></div>
+          <span class="annual-galleta-link">VISIT ANTENA ALDAIA <span>↗</span></span>
+        </a>
+        <a class="annual-galleta" href="annual-2026.html">
+          <div>
+            <span class="annual-galleta-number">03 / OUR ANNUAL SPECIAL</span>
+            <h2>THEFINAL RADIOMIX</h2>
+            <p>Nuestra casa. Entra y descubre THE YEAR MIX 2026.</p>
           </div>
-          <h2>ANTENA ALDAIA</h2>
-          <p>ANUAL en la web de la emisora. Escucha la emisión original.</p>
-        </div>
-        <span class="annual-galleta-link">VISIT ANTENA ALDAIA <span>↗</span></span>
-      </a>
+          <div class="annual-art" aria-hidden="true"><span class="annual-art-brand">TF<span>R</span></span></div>
+          <span class="annual-galleta-link">DISCOVER THE YEAR MIX <span>↗</span></span>
+        </a>
+      </div>
     </section>
-    <div class="annual-hub-back"><a href="index.html#on-air">← BACK TO THEFINAL RADIOMIX</a></div>
+    <div class="annual-hub-back"><a href="index.html">← BACK TO THEFINAL RADIOMIX</a></div>
   </main>
   <footer class="site-footer archive-footer">
     <a class="wordmark" href="index.html">THEFINAL<span>RADIOMIX</span></a>
