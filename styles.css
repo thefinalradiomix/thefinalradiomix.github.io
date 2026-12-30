@@ -993,3 +993,17 @@ body.archive-page::before{
   .archive-page .archive-plaque .collection-track{grid-template-columns:30px minmax(0,1fr);gap:10px;padding:12px 0}
   .archive-page .archive-plaque .collection-track h4{font-size:13px}
 }
+
+
+/* Tune of the Year: video with artist and track details */
+.year-tune-content{display:flex;align-items:center;gap:22px;width:100%;margin-top:14px}
+.year-tune-content .year-tune-player{flex:0 1 58%;width:auto;max-width:420px;margin-top:0}
+.year-tune-details{min-width:0;flex:1}
+.year-tune-artist{margin:0 0 9px;color:#a9cfff;font:600 10px/1.5 "DM Sans",sans-serif;letter-spacing:.13em}
+.year-tune-details h4{margin:0 0 10px;color:#f1f4f8;font:500 clamp(18px,2vw,25px)/1.15 "Manrope",sans-serif}
+.year-tune-details span{color:#8796aa;font:500 8px/1.5 "DM Sans",sans-serif;letter-spacing:.13em}
+@media(max-width:760px){
+  .year-tune-content{align-items:flex-start;flex-direction:column;gap:16px}
+  .year-tune-content .year-tune-player{width:100%;max-width:420px;flex:auto}
+  .year-tune-details h4{font-size:22px}
+}
