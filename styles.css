@@ -995,9 +995,9 @@ body.archive-page::before{
 }
 
 
-/* Tune of the Year: video with artist and track details */
-.year-tune-content{display:flex;align-items:center;gap:22px;width:100%;margin-top:14px}
-.year-tune-content .year-tune-player{flex:0 1 58%;width:auto;max-width:420px;margin-top:0}
+/* Tune of the Year: preserve the original player size and place details beside it */
+.year-tune-content{display:flex;align-items:center;gap:26px;width:100%;margin-top:14px}
+.year-tune-content .year-tune-player{flex:0 1 360px;width:360px;max-width:100%;margin-top:0}
 .year-tune-details{min-width:0;flex:1}
 .year-tune-artist{margin:0 0 9px;color:#a9cfff;font:600 10px/1.5 "DM Sans",sans-serif;letter-spacing:.13em}
 .year-tune-details h4{margin:0 0 10px;color:#f1f4f8;font:500 clamp(18px,2vw,25px)/1.15 "Manrope",sans-serif}
