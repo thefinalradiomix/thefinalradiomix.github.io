@@ -1103,3 +1103,61 @@ body.archive-page::before{
 @media(max-width:1050px){.home-year-mix-summary{min-height:220px}}
 @media(max-width:760px){.home-year-mix-summary{min-height:180px;padding:18px 2px}.air-specials-three>.home-year-mix{min-height:180px}}
 @media(prefers-reduced-motion:reduce){.air-specials-three>.home-year-mix{transition:none}.home-year-mix:hover{transform:none}}
+
+
+/* ON AIR cards use the exact three-column card geometry of THE COLLECTION */
+.on-air-section .air-specials-three{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:20px!important;
+  align-items:stretch!important;
+}
+.on-air-section .air-specials-three>.air-card{
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  min-height:380px;
+  height:100%;
+  padding:22px!important;
+  margin:0!important;
+  border:1px solid rgba(174,196,225,.18)!important;
+  background:linear-gradient(145deg,rgba(16,25,39,.76),rgba(7,12,20,.82))!important;
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+  justify-content:flex-start;
+  transform:none;
+}
+.on-air-section .air-specials-three>.air-card h3{
+  min-height:2.2em;
+  display:flex;
+  align-items:center;
+  margin:0!important;
+  font:500 clamp(17px,1.7vw,22px)/1.1 "Barlow Condensed",sans-serif!important;
+  letter-spacing:.055em!important;
+}
+.on-air-section .air-specials-three>.year-tune-card .year-tune-player{
+  width:100%;
+  max-width:none;
+  aspect-ratio:16/9;
+}
+.on-air-section .air-specials-three>.home-year-mix{
+  min-height:380px;
+}
+.on-air-section .air-specials-three>.home-year-mix .home-year-mix-summary{
+  min-height:0;
+  height:100%;
+  flex:1;
+  align-items:center;
+  padding:0;
+}
+@media(max-width:900px){
+  .on-air-section .air-specials-three{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .on-air-section .air-specials-three>.home-radio-card{grid-column:1/-1}
+}
+@media(max-width:560px){
+  .on-air-section .air-specials-three{grid-template-columns:1fr!important;gap:14px!important}
+  .on-air-section .air-specials-three>.air-card{min-height:260px;padding:19px!important;gap:14px}
+  .on-air-section .air-specials-three>.home-year-mix{min-height:260px}
+  .on-air-section .air-specials-three>.air-card h3{font-size:21px!important;min-height:0}
+}
