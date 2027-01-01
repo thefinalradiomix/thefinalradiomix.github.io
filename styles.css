@@ -1054,3 +1054,14 @@ body.archive-page::before{
 @media(max-width:1050px){.air-specials-three{grid-template-columns:1fr 1fr}.air-specials-three>.air-card{min-height:100%}.air-specials-three .year-tune-card{grid-column:1}.home-year-mix{grid-column:2}.air-specials-three .home-radio-card{grid-column:1/-1}}
 @media(max-width:760px){.air-specials-three{width:100%;grid-template-columns:1fr;gap:15px}.home-year-mix,.air-specials-three .year-tune-card,.air-specials-three .home-radio-card{grid-column:auto;grid-row:auto}.air-specials-three>.air-card{padding:20px}.home-year-mix{order:0}.home-mix-tracklist{max-height:360px}}
 @media(prefers-reduced-motion:reduce){.home-flake,.home-note,.home-capsule{animation:none;display:none}}
+
+
+/* Home ANUAL tracklist follows the same episode tracklist component */
+.home-mix-tracklist{max-height:430px;overflow:auto;padding-right:8px}
+.home-mix-tracklist .collection-group-label{color:#d5a5ef;font:700 10px "Space Grotesk",sans-serif;letter-spacing:.2em;padding:0 0 11px;margin:4px 0;border-bottom:1px solid rgba(174,196,225,.2)}
+.home-mix-tracklist .collection-track{display:grid;grid-template-columns:30px minmax(0,1fr);align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid rgba(174,196,225,.12)}
+.home-mix-tracklist .collection-track h4{font:400 12px Manrope,sans-serif;line-height:1.45;margin:0;color:#edf1f7}
+.home-mix-tracklist .track-index{color:#a9cfff;font-size:9px;letter-spacing:.08em}
+.home-mix-tracklist .home-track-of-year{grid-template-columns:30px minmax(0,1fr);background:linear-gradient(90deg,rgba(0,190,255,.07),transparent);padding:12px 6px}
+.home-mix-tracklist .home-track-of-year .track-award{grid-column:2;justify-self:start;margin-top:5px;color:#edb8e4;font:700 7px "Space Grotesk",sans-serif;letter-spacing:.12em}
+@media(max-width:760px){.home-mix-tracklist{max-height:360px}.home-mix-tracklist .collection-track{grid-template-columns:27px minmax(0,1fr);gap:8px;padding:10px 0}.home-mix-tracklist .collection-track h4{font-size:11px}}
