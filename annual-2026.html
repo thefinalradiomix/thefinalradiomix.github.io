@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=annual-2026-preview">
+  <link rel="stylesheet" href="styles.css?v=annual-experience-2027">
   <style>
     .annual-page{min-height:100vh;background:#050812;color:#edf1f7;overflow-x:hidden}
     .annual-page::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 50% 25%,rgba(17,92,139,.24),transparent 42%),radial-gradient(ellipse at 8% 52%,rgba(191,0,126,.17),transparent 38%),radial-gradient(ellipse at 92% 70%,rgba(0,142,210,.16),transparent 38%),linear-gradient(180deg,#050711 0%,#07101d 48%,#050812 100%)}
@@ -54,9 +54,35 @@
     .annual-back{margin-top:30px;text-align:center}
     .annual-back a{color:#a9cfff;font-size:9px;font-weight:700;letter-spacing:.16em}
     @media(max-width:620px){.annual-main{padding:105px 0 55px}.annual-hero{min-height:300px;margin-bottom:12px}.annual-capsule{transform:scale(.7) rotate(-30deg)}.capsule-one{left:-15px;top:66px}.capsule-two{right:-18px;top:55px}.capsule-three{left:15%;top:172px}.capsule-four{right:14%;top:175px}.music-note{font-size:30px}.note-one{left:10%;top:35px}.note-two{right:10%;top:36px}.note-three,.note-four{top:135px}.annual-hero h1{font-size:clamp(48px,13vw,72px)}.annual-hero-sub{font-size:9px;letter-spacing:.36em}.annual-plaque{padding:22px 13px;border-radius:14px}.annual-player{padding:14px 12px}.track{grid-template-columns:27px minmax(0,1fr);gap:8px;padding:11px 0}.track-name{font-size:12px}.track-of-year{grid-template-columns:27px minmax(0,1fr);margin:8px -6px 0;padding:13px 8px}.track-award{grid-column:2;text-align:left;justify-self:start;margin-top:2px}.annual-edition{padding:8px 0 18px}}
+
+    .annual-main{position:relative;z-index:2}
+    .annual-atmosphere{position:fixed;inset:0;z-index:1;overflow:hidden;pointer-events:none}
+    .annual-atmosphere span{position:absolute;top:-8%;display:block;animation:annual-fall linear infinite;will-change:transform}
+    .annual-snow{font:12px Georgia,serif;color:rgba(220,242,255,.62);text-shadow:0 0 9px rgba(125,210,255,.45)}
+    .annual-note{font:18px Georgia,serif;color:rgba(0,218,255,.62);text-shadow:0 0 9px rgba(0,218,255,.4)}
+    .annual-note.pink{color:rgba(236,65,194,.62)}
+    .annual-capsule-fall{width:24px;height:7px;border:1px solid rgba(201,173,255,.65);border-radius:8px 3px 11px 4px;background:linear-gradient(90deg,rgba(233,39,188,.42) 0 48%,rgba(0,203,255,.38) 50%);box-shadow:0 0 8px rgba(0,190,255,.24)}
+    .annual-atmosphere span:nth-child(1){left:4%;animation-duration:26s}.annual-atmosphere span:nth-child(2){left:13%;animation-duration:34s;animation-delay:-17s}.annual-atmosphere span:nth-child(3){left:23%;animation-duration:29s;animation-delay:-8s}.annual-atmosphere span:nth-child(4){left:34%;animation-duration:37s;animation-delay:-23s}.annual-atmosphere span:nth-child(5){left:45%;animation-duration:31s;animation-delay:-13s}.annual-atmosphere span:nth-child(6){left:56%;animation-duration:39s;animation-delay:-29s}.annual-atmosphere span:nth-child(7){left:68%;animation-duration:28s;animation-delay:-10s}.annual-atmosphere span:nth-child(8){left:79%;animation-duration:35s;animation-delay:-19s}.annual-atmosphere span:nth-child(9){left:91%;animation-duration:32s;animation-delay:-24s}.annual-atmosphere span:nth-child(10){left:17%;animation-duration:41s;animation-delay:-33s}.annual-atmosphere span:nth-child(11){left:39%;animation-duration:43s;animation-delay:-18s}.annual-atmosphere span:nth-child(12){left:73%;animation-duration:38s;animation-delay:-30s}.annual-atmosphere span:nth-child(13){left:96%;animation-duration:45s;animation-delay:-35s}.annual-atmosphere span:nth-child(14){left:8%;animation-duration:40s;animation-delay:-21s}.annual-atmosphere span:nth-child(15){left:29%;animation-duration:47s;animation-delay:-39s}.annual-atmosphere span:nth-child(16){left:62%;animation-duration:42s;animation-delay:-26s}.annual-atmosphere span:nth-child(17){left:86%;animation-duration:46s;animation-delay:-34s}
+    @keyframes annual-fall{0%{transform:translate3d(0,-12vh,0) rotate(0);opacity:0}12%{opacity:.7}88%{opacity:.5}100%{transform:translate3d(24px,115vh,0) rotate(250deg);opacity:0}}
+    .annual-tracklist ol{display:flex;flex-direction:column;gap:13px;padding:12px 0 0!important}
+    .annual-tracklist .track{--w:90%;--x:2%;--r:-.8deg;position:relative;display:flex;align-items:center;gap:13px;width:var(--w);min-height:46px;margin:0 0 0 var(--x);padding:10px 17px;border:1px solid rgba(121,205,235,.42);border-left:3px solid rgba(0,210,240,.68);border-radius:var(--shape,7px 21px 5px 15px);background:linear-gradient(100deg,rgba(0,185,225,.13),rgba(7,17,31,.85) 48%,rgba(226,37,177,.11));box-shadow:inset 0 0 12px rgba(107,201,235,.05),0 6px 16px rgba(0,0,0,.2);transform:rotate(var(--r));}
+    .annual-tracklist .track:nth-child(7n+1){--w:91%;--x:1%;--r:-.7deg;--shape:5px 22px 8px 14px}
+    .annual-tracklist .track:nth-child(7n+2){--w:82%;--x:12%;--r:.9deg;--shape:19px 5px 15px 7px;border-left-color:rgba(224,51,190,.78)}
+    .annual-tracklist .track:nth-child(7n+3){--w:96%;--x:2%;--r:-.2deg;--shape:10px 17px 5px 21px}
+    .annual-tracklist .track:nth-child(7n+4){--w:87%;--x:8%;--r:1deg;--shape:22px 7px 17px 5px;border-left-color:rgba(224,51,190,.78)}
+    .annual-tracklist .track:nth-child(7n+5){--w:78%;--x:16%;--r:-.85deg;--shape:6px 19px 6px 19px}
+    .annual-tracklist .track:nth-child(7n+6){--w:94%;--x:0%;--r:.35deg;--shape:16px 6px 20px 8px;border-left-color:rgba(224,51,190,.78)}
+    .annual-tracklist .track:nth-child(7n){--w:85%;--x:7%;--r:-.4deg;--shape:4px 18px 22px 7px}
+    .annual-tracklist .track-number{flex:0 0 24px;font:600 10px "Space Grotesk",sans-serif;color:#7fe4ff}
+    .annual-tracklist .track-name{font:400 12px/1.45 Manrope,sans-serif;color:#edf1f7}
+    .annual-tracklist .track-of-year{--w:100%;--x:0%;--r:-.35deg;width:100%;margin-top:10px;border:1px solid rgba(242,71,198,.8);border-left:4px solid #ed31c1;background:linear-gradient(100deg,rgba(235,16,167,.25),rgba(5,19,34,.88) 55%,rgba(0,190,255,.18));box-shadow:0 0 24px rgba(231,17,170,.15)}
+    .annual-tracklist .track-award{margin-left:auto;font:600 9px "Space Grotesk",sans-serif;letter-spacing:.1em;color:#f58bdc}
+    @media(max-width:620px){.annual-tracklist .track,.annual-tracklist .track:nth-child(n){width:96%;margin-left:2%;transform:none}.annual-tracklist .track-of-year{width:100%;margin-left:0}.annual-tracklist .track-name{font-size:11px}.annual-tracklist .track-award{font-size:8px}}
+    @media(prefers-reduced-motion:reduce){.annual-atmosphere span{animation:none;display:none}}
   </style>
 </head>
 <body class="annual-page">
+  <div class="annual-atmosphere" aria-hidden="true"><span class="annual-snow">❄</span><span class="annual-capsule-fall">✧</span><span class="annual-snow">❅</span><span class="annual-note">♫</span><span class="annual-snow">❄</span><span class="annual-capsule-fall">✦</span><span class="annual-snow">❅</span><span class="annual-note">♪</span><span class="annual-snow">❄</span><span class="annual-note pink">♫</span><span class="annual-capsule-fall">✧</span><span class="annual-note">❅</span><span class="annual-snow">♬</span><span class="annual-note pink">✦</span><span class="annual-capsule-fall">❄</span><span class="annual-note">♫</span><span class="annual-snow">❅</span></div>
   <header class="site-header archive-header">
     <a class="wordmark" href="index.html" aria-label="Thefinal Radiomix, home">THEFINAL<span>RADIOMIX</span></a>
     <nav class="main-nav" aria-label="Main navigation">
