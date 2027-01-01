@@ -1161,3 +1161,85 @@ body.archive-page::before{
   .on-air-section .air-specials-three>.home-year-mix{min-height:260px}
   .on-air-section .air-specials-three>.air-card h3{font-size:21px!important;min-height:0}
 }
+
+
+/* ON AIR: the three featured specials follow THE COLLECTION grid exactly.
+   Keep the radio/archive links as a separate row underneath. */
+.on-air-section .air-grid{
+  display:flex!important;
+  flex-direction:column!important;
+  gap:20px!important;
+}
+.on-air-section .air-specials.air-specials-three{
+  order:1;
+  display:grid!important;
+  width:100%!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:20px!important;
+  align-items:stretch!important;
+}
+.on-air-section .air-specials-three>.air-card{
+  box-sizing:border-box!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:0!important;
+  height:auto!important;
+  margin:0!important;
+  padding:22px!important;
+  border:1px solid rgba(174,196,225,.18)!important;
+  background:linear-gradient(145deg,rgba(16,25,39,.76),rgba(7,12,20,.82))!important;
+  display:flex!important;
+  flex-direction:column!important;
+  gap:18px!important;
+  justify-content:flex-start!important;
+}
+.on-air-section .air-specials-three>.air-card>h3{
+  min-height:2.2em!important;
+  display:flex!important;
+  align-items:center!important;
+  margin:0!important;
+  font:500 clamp(17px,1.7vw,22px)/1.1 "Barlow Condensed",sans-serif!important;
+  letter-spacing:.055em!important;
+}
+.on-air-section .air-specials-three .year-tune-player{
+  width:100%!important;
+  max-width:none!important;
+  aspect-ratio:16/9!important;
+}
+.on-air-section .air-specials-three .year-tune-player iframe{
+  width:100%;height:100%;display:block;
+}
+.on-air-section .air-specials-three>.home-year-mix{
+  min-height:0!important;
+}
+.on-air-section .air-specials-three>.home-year-mix .home-year-mix-summary{
+  min-height:0!important;
+  height:100%;
+  flex:1;
+  padding:0!important;
+  align-items:center;
+}
+.on-air-section .air-main-column{
+  order:2;
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:20px!important;
+  padding:0!important;
+}
+.on-air-section .air-main-column>.air-card{
+  min-height:180px;
+  padding:22px!important;
+  border:1px solid rgba(174,196,225,.18)!important;
+}
+@media(max-width:900px){
+ .on-air-section .air-specials.air-specials-three{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .on-air-section .air-specials-three>.home-radio-card{grid-column:auto}
+ .on-air-section .air-main-column{grid-template-columns:1fr 1fr!important}
+}
+@media(max-width:560px){
+ .on-air-section .air-specials.air-specials-three{grid-template-columns:1fr!important;gap:14px!important}
+ .on-air-section .air-specials-three>.air-card{padding:19px!important;gap:14px!important}
+ .on-air-section .air-specials-three>.air-card>h3{font-size:21px!important;min-height:0!important}
+ .on-air-section .air-specials-three>.home-year-mix{min-height:180px!important}
+ .on-air-section .air-main-column{grid-template-columns:1fr!important;gap:14px!important}
+}
