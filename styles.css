@@ -1065,3 +1065,17 @@ body.archive-page::before{
 .home-mix-tracklist .home-track-of-year{grid-template-columns:30px minmax(0,1fr);background:linear-gradient(90deg,rgba(0,190,255,.07),transparent);padding:12px 6px}
 .home-mix-tracklist .home-track-of-year .track-award{grid-column:2;justify-self:start;margin-top:5px;color:#edb8e4;font:700 7px "Space Grotesk",sans-serif;letter-spacing:.12em}
 @media(max-width:760px){.home-mix-tracklist{max-height:360px}.home-mix-tracklist .collection-track{grid-template-columns:27px minmax(0,1fr);gap:8px;padding:10px 0}.home-mix-tracklist .collection-track h4{font-size:11px}}
+
+
+/* ANUAL special uses the same collapsed EXPLORE interaction as archive episodes */
+.home-year-mix{display:block;position:relative}
+.home-year-mix-summary{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:180px;cursor:pointer;list-style:none;padding:20px 4px}
+.home-year-mix-summary::-webkit-details-marker{display:none}
+.home-year-mix-summary h3{margin:12px 0 8px!important}
+.home-year-explore{flex:0 0 auto;align-self:flex-end;color:#a9dfff;font:700 9px "Space Grotesk",sans-serif;letter-spacing:.16em;white-space:nowrap}
+.home-year-explore b{display:inline-block;margin-left:7px;font-size:17px;transition:transform .2s}
+.home-year-mix[open] .home-year-explore b{transform:rotate(45deg)}
+.home-year-mix-content{position:relative;z-index:1;padding:18px 4px 4px;border-top:1px solid rgba(174,196,225,.2)}
+.home-year-mix:not([open]) .home-year-mix-content{display:none}
+.home-year-mix[open] .home-year-mix-summary{min-height:0;padding-bottom:15px}
+@media(max-width:760px){.home-year-mix-summary{min-height:135px}.home-year-explore{font-size:8px}.home-year-mix-content{padding-top:14px}}
