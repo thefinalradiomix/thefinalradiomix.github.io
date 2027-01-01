@@ -1079,3 +1079,27 @@ body.archive-page::before{
 .home-year-mix:not([open]) .home-year-mix-content{display:none}
 .home-year-mix[open] .home-year-mix-summary{min-height:0;padding-bottom:15px}
 @media(max-width:760px){.home-year-mix-summary{min-height:135px}.home-year-explore{font-size:8px}.home-year-mix-content{padding-top:14px}}
+
+
+/* THE YEAR MIX — visual gateway to the dedicated annual experience */
+.air-specials-three>.home-year-mix{
+  display:flex;position:relative;isolation:isolate;overflow:hidden;
+  min-height:250px;text-decoration:none;color:inherit;
+  align-items:stretch;justify-content:center;
+  background:radial-gradient(ellipse at 50% 5%,rgba(0,177,226,.16),transparent 52%),linear-gradient(145deg,rgba(7,15,29,.94),rgba(4,9,18,.96))!important;
+  transition:border-color .25s ease,background .25s ease,transform .25s ease;
+}
+.air-specials-three>.home-year-mix:hover{
+  border-color:rgba(125,215,255,.62);
+  background:radial-gradient(ellipse at 50% 5%,rgba(0,177,226,.22),transparent 56%),linear-gradient(145deg,rgba(9,22,40,.97),rgba(4,9,18,.98))!important;
+  transform:translateY(-2px);
+}
+.home-year-mix-atmosphere{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.home-year-mix-summary{position:relative;z-index:1;display:flex;flex:1;align-items:center;justify-content:space-between;gap:14px;min-height:250px;padding:24px 4px}
+.home-year-mix-summary h3{margin:13px 0 8px!important}
+.home-year-explore{align-self:flex-end;margin-bottom:4px;color:#a9dfff;font:700 9px "Space Grotesk",sans-serif;letter-spacing:.16em;white-space:nowrap}
+.home-year-explore b{display:inline-block;margin-left:7px;font-size:17px;transition:transform .2s}
+.home-year-mix:hover .home-year-explore b{transform:translate(3px,-3px)}
+@media(max-width:1050px){.home-year-mix-summary{min-height:220px}}
+@media(max-width:760px){.home-year-mix-summary{min-height:180px;padding:18px 2px}.air-specials-three>.home-year-mix{min-height:180px}}
+@media(prefers-reduced-motion:reduce){.air-specials-three>.home-year-mix{transition:none}.home-year-mix:hover{transform:none}}
