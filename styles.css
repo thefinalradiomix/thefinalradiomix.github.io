@@ -1010,9 +1010,9 @@ body.archive-page::before{
 
 /* ANUAL 2026 — integrated Year Mix episode card */
 .air-specials-three{
-  width:100%;margin:0;grid-template-columns:minmax(0,1.08fr) minmax(0,1.22fr) minmax(0,.82fr);gap:22px;align-items:stretch;
+  width:100%;margin:0;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch;
 }
-.air-specials-three>.air-card{min-height:0;padding:22px 18px;border:1px solid rgba(174,196,225,.2);background:linear-gradient(145deg,rgba(8,15,26,.76),rgba(5,10,18,.88));}
+.air-specials-three>.air-card{min-width:0;min-height:0;padding:22px;border:1px solid rgba(174,196,225,.2);background:linear-gradient(145deg,rgba(8,15,26,.76),rgba(5,10,18,.88));}
 .air-specials-three .year-tune-player{max-width:none;width:100%;aspect-ratio:16/9;overflow:hidden}
 .air-specials-three .year-tune-player iframe{width:100%;height:100%;border:0}
 .air-specials-three .year-tune-content{display:flex;flex-direction:column;gap:15px}
